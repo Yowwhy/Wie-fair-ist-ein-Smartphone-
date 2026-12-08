@@ -73,9 +73,12 @@ em { color: var(--green); font-style: normal; }
 .button { display: inline-flex; min-height: 50px; padding: 11px 22px; align-items: center; justify-content: center; border-radius: 100px; text-decoration: none; font-weight: 650; font-size: .94rem; }
 .button-dark { background: var(--ink); color: var(--white); margin-top: 28px; transition: background .2s, transform .2s; }
 .button-dark:hover { background: var(--green-deep); transform: translateY(-2px); }
-.hero-figure { aspect-ratio: 1.02; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 58% 40%, #f6f9f6 0%, #e8eee8 62%, #dce5de 100%); border: 1px solid #e0e8e1; border-radius: clamp(23px, 4.7vw, 58px); display: grid; place-items: center; }
-.hero-figure::after { content: ""; position: absolute; z-index: -1; width: 52%; height: 12%; bottom: 11%; left: 23%; border-radius: 50%; background: #192c2338; filter: blur(26px); transform: rotate(-15deg); }
-.hero-phone { position: absolute; z-index: 1; inset: 5% 13% 9%; width: 74%; height: 86%; object-fit: contain; filter: drop-shadow(0 26px 26px #1628203a); transform: translateY(calc(var(--hero-travel, 0) * 4%)) scale(calc(1 + .13 * var(--hero-travel, 0))); }
+.hero-figure { aspect-ratio: 1.02; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at calc(58% - 13% * var(--hero-turn, 0)) 40%, #f6f9f6 0%, #e8eee8 62%, #dce5de 100%); border: 1px solid #e0e8e1; border-radius: clamp(23px, 4.7vw, 58px); display: grid; place-items: center; }
+.hero-figure::after { content: ""; position: absolute; z-index: -1; width: 52%; height: 12%; bottom: 11%; left: 23%; border-radius: 50%; background: #192c2338; filter: blur(26px); transform: translateX(calc(-12% * var(--hero-turn, 0))) rotate(-15deg) scaleX(calc(1 + .26 * var(--hero-turn, 0))); }
+.hero-phone { position: absolute; z-index: 1; inset: 5% 13% 9%; width: 74%; height: 86%; object-fit: contain; filter: drop-shadow(0 26px 26px #1628203a); transform: perspective(1050px)
+  translate3d(calc(-5% * var(--hero-turn, 0)), calc(-2% * var(--hero-turn, 0)), 0)
+  rotateY(calc(21deg * var(--hero-turn, 0))) rotateX(calc(7deg * var(--hero-turn, 0)))
+  rotateZ(calc(-4deg * var(--hero-turn, 0))) scale(calc(1 + .18 * var(--hero-turn, 0))); }
 .hero-figure figcaption { position: absolute; z-index: 2; left: 5%; bottom: 3.7%; color: #385143; font-size: .75rem; font-weight: 650; }
 
 .scroll-assembly { min-height: 129vh; }
@@ -110,11 +113,12 @@ em { color: var(--green); font-style: normal; }
 .section-head { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(0, .73fr); align-items: end; gap: 32px; margin-bottom: clamp(26px, 4.6vw, 62px); }
 .section-head > p, .action-layout > div > p:not(.eyebrow) { color: var(--muted); max-width: 44ch; font-size: clamp(17px, 1.7vw, 22px); letter-spacing: -.018em; line-height: 1.46; padding-bottom: 4px; }
 .material-controls { gap: 8px; margin-bottom: 16px; }
-.atlas-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 13px; align-items: stretch; }
+.atlas-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 13px; align-items: start; }
 .map-card { background: var(--dark); border-radius: var(--radius); min-width: 0; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: white; }
 .map-top, .map-bottom { display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(12px, 2.1vw, 26px); gap: 8px; }
 .map-top { padding-top: 14px; }
 .map-bottom { padding-bottom: 13px; }
+#map { min-height: 0; }
 .map-label, .map-bottom span { display: flex; align-items: center; gap: 7px; color: #eeebee; font-weight: 620; font-size: .8rem; }
 .map-label i, .legend-swatch { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: #8ec6a1; }
 .map-label i { background: #a4a4b1; width: 6px; height: 6px; }
@@ -329,7 +333,7 @@ summary::-webkit-details-marker { display: none; }
 .tear-grid { transform: scale(calc(1 + .18 * var(--spread))); }
 .layer img { transition: transform 280ms ease, filter 280ms ease; }
 .tear-stage[data-open="1"] .layer.is-active img { transform: scale(1.075); }
-.map-card, .documentary img, .data-card {
+.documentary img, .data-card {
   transform: translateY(calc(10px * var(--approach, 0))) scale(calc(1 - .033 * var(--approach, 0)));
   transform-origin: center bottom;
 }
@@ -337,13 +341,41 @@ summary::-webkit-details-marker { display: none; }
 .country-materials { list-style: none; margin: 15px 0 10px; padding: 0; border-top: 1px solid var(--line); }
 .country-materials li { border-bottom: 1px solid var(--line); }
 .country-material { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 9px; width: 100%; min-height: 44px; padding: 8px 3px; border: 0; background: none; text-align: left; }
-.country-material:hover { background: var(--green-soft); }
+.country-material:where(:hover, :focus-visible) { background: var(--green-soft); }
 .country-material span { font-size: .79rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .overview-examples { margin-top: 15px; }
 .material-controls [data-material="all"][aria-pressed="true"] { background: var(--green-deep); border-color: var(--green-deep); }
 @media (prefers-reduced-motion: reduce) {
   .hero-phone, .tear-stage, .map-card, .documentary img, .data-card, .tear-grid,
   .tear-stage[data-open="1"] .layer.is-active img { transform: none; }
+}
+
+/* The solid trace leads into the annotated route. */
+.route-trace { fill: none; stroke: #b6f1c9; stroke-width: 3.5; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .route-trace { stroke-dasharray: 1; animation: trace-route 630ms ease-in-out var(--route-delay) both; }
+  .route-arc.is-traced { animation: show-route 240ms ease-out calc(var(--route-delay) + 540ms) both; }
+  .route-stop { animation: show-route 280ms ease-out var(--route-delay) both; }
+}
+@keyframes trace-route {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  81% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes show-route { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .route-trace { display: none; }
+}
+@media (max-width: 680px) {
+  .atlas-layout { gap: 0; border-radius: var(--radius); box-shadow: 0 0 0 1px #e4e9e5; }
+  .map-card { border-radius: var(--radius) var(--radius) 0 0; }
+  .atlas-detail { padding: 14px; border: 0; border-radius: 0 0 var(--radius) var(--radius); background: #f0f5f1; }
+  .atlas-detail h3 { font-size: 1.35rem; scroll-margin-block-end: 68px; }
+  .atlas-detail .selection { min-height: 0; }
+  .atlas-detail .country-materials { margin-block: 9px; }
+  .atlas-detail .country-material { padding-inline: 5px; background: transparent; }
+  .atlas-detail .country-material:is(:hover, :focus-visible) { background: white; }
+  .atlas-detail .source-ref { display: inline-flex; min-height: 28px; align-items: center; }
 }
 
 </style>
@@ -693,12 +725,12 @@ summary::-webkit-details-marker { display: none; }
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><b>Handy &amp; Fairness</b><p>Eine eigenständige Schulprojektarbeit im UNESCO-Kontext.</p></div>
-      <span>Version 1.1.0 · Stand 8. Dezember 2026</span>
+      <span>Version 1.2.0 · Stand 8. Dezember 2026</span>
       <a href="#start">Zum Anfang</a>
     </div>
   </footer>
 <!-- Bildnachweise und Kartenlizenz
-Handy & Fairness · Version 1.1.0 · Bild- und Kartennachweise
+Handy & Fairness · Version 1.2.0 · Bild- und Kartennachweise
 
 Smartphone und Komponenten
 Für diese Projektarbeit erstellte illustrative Produktdarstellungen. Der schematische Aufbau steht für ein allgemeines Smartphone.
@@ -1894,34 +1926,39 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
       else animateChange(detail);
     }
 
-    function routeArc(from, to, short = false) {
+    function routeArc(from, to, delay, short) {
       const [x0, y0] = from;
       const [x1, y1] = to;
       const rise = short ? 10 : Math.min(115, 33 + Math.abs(x0 - x1) * .19);
       const mid = Math.max(17, Math.min(y0, y1) - rise);
       const curve = "M" + x0 + " " + y0 + " Q" + (x0 + x1) / 2 + " " + mid + " " + x1 + " " + y1;
-      const path = svg("path", { class: "route-arc", d: curve });
+      const path = svg("path", { class: "route-arc is-traced", d: curve });
+      const trace = svg("path", { class: "route-trace", d: curve, pathLength: 1 });
+      for (const segment of [path, trace]) segment.style.setProperty("--route-delay", delay + "ms");
       if (short) path.style.markerEnd = "none";
-      routeLayer.append(path);
+      routeLayer.append(path, trace);
     }
 
-    function routeNode(code, order, closeTogether) {
+    function routeNode(code, order, closeTogether, delay) {
+      const stop = svg("g", { class: "route-stop" });
+      stop.style.setProperty("--route-delay", delay + "ms");
+      routeLayer.append(stop);
       const [x, y] = coords[code];
       if (closeTogether) {
         const side = code === "RW" ? 1 : -1;
         const labelX = x + side * 23;
-        routeLayer.append(svg("path", { d: "M" + x + " " + y + " H" + labelX, stroke: "#a9e3be", "stroke-width": 1.5 }));
-        routeLayer.append(svg("circle", { cx: x, cy: y, r: 3.5, class: "route-node" }));
-        routeLayer.append(svg("circle", { cx: labelX, cy: y, r: 10, class: "route-node" }));
+        stop.append(svg("path", { d: "M" + x + " " + y + " H" + labelX, stroke: "#a9e3be", "stroke-width": 1.5 }));
+        stop.append(svg("circle", { cx: x, cy: y, r: 3.5, class: "route-node" }));
+        stop.append(svg("circle", { cx: labelX, cy: y, r: 10, class: "route-node" }));
         const label = svg("text", { x: labelX, y: y + .5, class: "route-num" });
         label.textContent = String(order);
-        routeLayer.append(label);
+        stop.append(label);
         return;
       }
-      routeLayer.append(svg("circle", { cx: x, cy: y, r: 12, class: "route-node" }));
+      stop.append(svg("circle", { cx: x, cy: y, r: 12, class: "route-node" }));
       const label = svg("text", { x, y: y + .5, class: "route-num" });
       label.textContent = String(order);
-      routeLayer.append(label);
+      stop.append(label);
     }
 
     function renderRoute() {
@@ -1943,10 +1980,13 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
         : [[closeTogether ? "RUBAYA" : route.from,
             closeTogether ? "Rubaya (DR Kongo)" : names.get(route.from), "Ausgangspunkt"],
            [route.to, names.get(route.to), "Ziel des Handelswegs"]];
+      const legInterval = 560;
       for (let i = 1; i < routeList.length; i++) {
-        routeArc(coords[routeList[i - 1][0]], coords[routeList[i][0]], closeTogether);
+        routeArc(coords[routeList[i - 1][0]], coords[routeList[i][0]], (i - 1) * legInterval, closeTogether);
       }
-      for (let i = 0; i < routeList.length; i++) routeNode(routeList[i][0], i + 1, closeTogether);
+      for (let i = 0; i < routeList.length; i++) {
+        routeNode(routeList[i][0], i + 1, closeTogether, i * legInterval);
+      }
 
       const stations = element("ol", "", "route-stations");
       for (const [, name, description] of routeList) {
@@ -1958,6 +1998,15 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
       note.append(sourceRef(route.source, sources.get(route.source).agency + " · Nachweis"));
       routeDetail.replaceChildren(element("h3", route.label), stations, note);
       animateChange(routeDetail);
+    }
+
+    function revealCountrySummary() {
+      if (!compact.matches) return;
+      const heading = $("h3", detail);
+      const bounds = heading.getBoundingClientRect();
+      if (bounds.bottom + 58 > window.innerHeight) {
+        heading.scrollIntoView({ block: "nearest", behavior: motion.matches ? "instant" : "smooth" });
+      }
     }
 
     function chooseCountry(code, restoreFocus = false) {
@@ -1989,7 +2038,10 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
     });
     countries.addEventListener("click", event => {
       const code = event.target.closest("[data-country]")?.dataset.country;
-      if (code) chooseCountry(code);
+      if (code) {
+        chooseCountry(code);
+        revealCountrySummary();
+      }
     });
     countries.addEventListener("keydown", event => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -2008,7 +2060,10 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
       const code = event.target.closest("[data-pick-country]")?.dataset.pickCountry;
       if (code) chooseCountry(code, event.detail === 0);
     });
-    picker.addEventListener("change", () => chooseCountry(picker.value));
+    picker.addEventListener("change", () => {
+      chooseCountry(picker.value);
+      revealCountrySummary();
+    });
     routeToggle.addEventListener("click", () => {
       routeVisible = !routeVisible;
       renderRoute();
@@ -2083,20 +2138,24 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
   function initScrollUpdates() {
     const meter = $(".scrollmeter");
     const hero = $(".hero-figure");
-    const scenes = all(".tear-stage, .map-card, .documentary, .data-card");
+    const scenes = all(".tear-stage, .documentary, .data-card");
     const frame = value => Math.max(0, Math.min(1, value));
 
     function updateVisuals() {
       const height = window.innerHeight;
       if (motion.matches) {
-        hero.style.removeProperty("--hero-travel");
+        hero.style.removeProperty("--hero-turn");
         for (const scene of scenes) scene.style.removeProperty("--approach");
         return;
       }
       const bounds = hero.getBoundingClientRect();
       if (bounds.bottom > -100 && bounds.top < height) {
-        const travel = frame(window.scrollY / Math.max(260, bounds.height * .8));
-        hero.style.setProperty("--hero-travel", travel.toFixed(3));
+        // Start later on small screens so the phone turns while it is actually visible.
+        const initialTop = bounds.top + window.scrollY;
+        const start = Math.max(0, initialTop - height * .63);
+        const progress = frame((window.scrollY - start) / Math.max(205, bounds.height * .72));
+        const turn = progress * progress * (3 - 2 * progress);
+        hero.style.setProperty("--hero-turn", turn.toFixed(3));
       }
       for (const scene of scenes) {
         const rect = scene.getBoundingClientRect();
