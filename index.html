@@ -464,6 +464,8 @@ summary::-webkit-details-marker { display: none; }
 }
 
 </style>
+  <link rel="stylesheet" href="handy-ki-v1.css">
+  <script type="module" src="handy-ki-ui-v1.js"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -842,10 +844,80 @@ summary::-webkit-details-marker { display: none; }
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><b>Handy &amp; Fairness</b><p>Eine eigenständige Schulprojektarbeit im UNESCO-Kontext.</p></div>
-      <span>Version 1.8.0 · Stand 8. Dezember 2026</span>
+      <span>Version 1.9.0 · Stand 8. Dezember 2026</span>
       <a href="#start">Zum Anfang</a>
     </div>
   </footer>
+  <aside class="handy-ki" id="handy-ki" data-state="idle" hidden>
+    <div class="ki-toast" id="ki-toast" role="status" hidden></div>
+    <button class="ki-launch" id="ki-launch" type="button" aria-controls="ki-panel" aria-expanded="false" aria-label="KI-Assistent öffnen">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.8c.65 5.3 2.05 6.7 7.4 7.4-5.35.65-6.75 2.05-7.4 7.4-.7-5.35-2.1-6.75-7.4-7.4 5.3-.7 6.7-2.1 7.4-7.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M19.2 14.8v5.6m-2.8-2.8H22M5.2 15.4v4.4M3 17.6h4.4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+      <span class="ki-dot" aria-hidden="true"></span>
+      <span class="ki-launch-meter" aria-hidden="true"><span></span></span>
+    </button>
+    <section id="ki-panel" class="ki-panel" role="dialog" aria-labelledby="ki-title" hidden>
+      <header class="ki-header">
+        <div>
+          <h2 id="ki-title">Handy &amp; Fairness</h2>
+          <p id="ki-mode">Lokaler KI-Assistent v1.0</p>
+        </div>
+        <div class="ki-header-buttons">
+          <button type="button" id="ki-reset" class="ki-small" hidden>Chat zurücksetzen</button>
+          <button type="button" id="ki-minimize" class="ki-close" aria-label="Fenster minimieren" title="Minimieren">−</button>
+        </div>
+      </header>
+      <div class="ki-content" id="ki-offer">
+        <h3 id="ki-offer-title">Entdecken Sie unseren kostenlosen KI-Assistenten.</h3>
+        <p id="ki-offer-text">Stellen Sie individuelle Fragen rund um Smartphones, Nachhaltigkeit und faire Produktion. Unser KI-Assistent läuft direkt auf Ihrem Gerät und benötigt keine Anmeldung.</p>
+        <div class="ki-size" id="ki-size" hidden></div>
+        <div class="ki-actions">
+          <button type="button" id="ki-enable" class="ki-primary" hidden>KI-Assistent aktivieren</button>
+          <button type="button" id="ki-local" class="ki-small">Lokale Wissenssuche öffnen</button>
+        </div>
+      </div>
+      <div class="ki-content" id="ki-download" hidden>
+        <h3>KI-Assistent wird eingerichtet</h3>
+        <p>Sie können die Website währenddessen wie gewohnt weiter erkunden. Wir informieren Sie, sobald der KI-Assistent bereit ist.</p>
+        <div class="ki-download-row">
+          <label for="ki-progress" id="ki-progress-text">Laufzeit wird geladen …</label>
+          <span id="ki-percentage"></span>
+        </div>
+        <progress id="ki-progress" max="100"></progress>
+        <div class="ki-actions">
+          <button type="button" id="ki-background" class="ki-primary">Website weiter erkunden</button>
+          <button type="button" id="ki-cancel" class="ki-small">Download abbrechen</button>
+        </div>
+      </div>
+      <div class="ki-content" id="ki-ready" hidden>
+        <h3>Ihr KI-Assistent ist bereit.</h3>
+        <p>Stellen Sie jetzt Ihre erste Frage. Antworten stützen sich auf die Quellen der Website und ergänzende Fachquellen.</p>
+        <button type="button" id="ki-enter" class="ki-primary">Chat öffnen</button>
+      </div>
+      <div class="ki-chat" id="ki-chat" hidden>
+        <div class="ki-thread" id="ki-thread" role="log" aria-label="Gespräch" tabindex="0">
+          <div class="ki-start" id="ki-start">
+            <h3>Was möchten Sie wissen?</h3>
+            <p id="ki-intro">Fragen zu Rohstoffen, Lieferketten und Nachhaltigkeit von Smartphones.</p>
+            <div class="ki-suggestions" id="ki-suggestions"></div>
+          </div>
+        </div>
+        <p id="ki-chat-status" class="ki-chat-status" role="status" hidden></p>
+        <form class="ki-form" id="ki-form">
+          <label class="sr-only" for="ki-question">Ihre Frage</label>
+          <textarea id="ki-question" rows="1" maxlength="1000" placeholder="Ihre Frage …" required></textarea>
+          <button type="submit" class="ki-primary" id="ki-send">Senden</button>
+          <button type="button" class="ki-small ki-stop" id="ki-stop" hidden>Stopp</button>
+        </form>
+        <div class="ki-footer">
+          <span>Fragen bleiben auf diesem Gerät.</span>
+          <button id="ki-show-offer" type="button" class="ki-small" hidden>KI aktivieren</button>
+        </div>
+      </div>
+    </section>
+  </aside>
 <!-- Bildnachweise und Kartenlizenz
 Handy & Fairness · Version 1.8.0 · Bild- und Kartennachweise
 
