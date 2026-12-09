@@ -466,6 +466,15 @@ summary::-webkit-details-marker { display: none; }
 }
 
 </style>
+  <style>
+    .topbar-inner:has(.site-sound:not([hidden])) { gap: clamp(5px, 2.4vw, 32px); }
+    .site-sound { flex: 0 0 44px; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #3a403b; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .site-sound:hover, .site-sound[aria-pressed="true"] { background: #e2eee5; color: #29553b; }
+    .site-sound[hidden], .site-sound[aria-pressed="false"] .sound-waves, .site-sound[aria-pressed="true"] .sound-mute { display: none; }
+    @media (max-width: 850px) {
+      .topbar-inner:has(.site-sound:not([hidden])) .menu-toggle { margin-inline-start: auto; }
+    }
+  </style>
   <link rel="stylesheet" href="handy-ki-v1.css">
   <style>
     #ki-title .ki-beta {
@@ -503,6 +512,14 @@ summary::-webkit-details-marker { display: none; }
         <a href="#handeln">Handeln</a>
         <a href="#quellen">Quellen</a>
       </nav>
+      <button class="site-sound" id="site-sound" type="button" aria-pressed="false" title="Klickton ein- oder ausschalten" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z"/>
+          <path class="sound-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/>
+          <path class="sound-mute" d="m16 10 4 4m0-4-4 4"/>
+        </svg>
+        <span class="sr-only">Klickton</span>
+      </button>
     </div>
   </header>
 
@@ -571,7 +588,6 @@ summary::-webkit-details-marker { display: none; }
             </div>
             <div class="assembly-caption">
               <span>Illustration · Bauteile schematisch</span>
-              <button class="text-button" type="button" id="assembly-audio" aria-pressed="false" hidden>Ton</button>
               <button class="text-button" type="button" id="assembly-toggle" aria-pressed="false" data-needs-js hidden>Bauteile trennen</button>
             </div>
           </div>
@@ -861,7 +877,7 @@ summary::-webkit-details-marker { display: none; }
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><b>Handy &amp; Fairness</b><p>Eine eigenständige Schulprojektarbeit im UNESCO-Kontext.</p></div>
-      <span>Version 1.11.0 · Stand 9. Dezember 2026</span>
+      <span>Version 1.12.0 · Stand 9. Dezember 2026</span>
       <a href="#start">Zum Anfang</a>
     </div>
   </footer>
@@ -2635,6 +2651,6 @@ window.HANDY_COORDS = {"CD": [566.6, 304.5], "CN": [764.8, 172.6], "AU": [832.8,
 })();
 
 </script>
-  <script defer src="handyfairness-ton-1.11.0.js"></script>
+  <script defer src="handyfairness-ton-1.12.0.js"></script>
 </body>
 </html>
