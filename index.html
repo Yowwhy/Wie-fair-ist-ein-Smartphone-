@@ -465,6 +465,20 @@ summary::-webkit-details-marker { display: none; }
 
 </style>
   <link rel="stylesheet" href="handy-ki-v1.css">
+  <style>
+    #ki-title .ki-beta {
+      display: inline-block;
+      margin-inline-start: .25em;
+      padding: .2em .48em;
+      border-radius: .4em;
+      background: #e2eee5;
+      color: #29553b;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      vertical-align: middle;
+    }
+  </style>
   <script type="module" src="handy-ki-ui-v1.js"></script>
 </head>
 <body>
@@ -844,7 +858,7 @@ summary::-webkit-details-marker { display: none; }
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><b>Handy &amp; Fairness</b><p>Eine eigenständige Schulprojektarbeit im UNESCO-Kontext.</p></div>
-      <span>Version 1.9.0 · Stand 8. Dezember 2026</span>
+      <span>Version 1.9.1 · Stand 9. Dezember 2026</span>
       <a href="#start">Zum Anfang</a>
     </div>
   </footer>
@@ -861,7 +875,7 @@ summary::-webkit-details-marker { display: none; }
     <section id="ki-panel" class="ki-panel" role="dialog" aria-labelledby="ki-title" hidden>
       <header class="ki-header">
         <div>
-          <h2 id="ki-title">Handy &amp; Fairness</h2>
+          <h2 id="ki-title">Handy &amp; Fairness <span class="ki-beta">Beta</span></h2>
           <p id="ki-mode">Lokaler KI-Assistent v1.0</p>
         </div>
         <div class="ki-header-buttons">
@@ -872,6 +886,7 @@ summary::-webkit-details-marker { display: none; }
       <div class="ki-content" id="ki-offer">
         <h3 id="ki-offer-title">Entdecken Sie unseren kostenlosen KI-Assistenten.</h3>
         <p id="ki-offer-text">Stellen Sie individuelle Fragen rund um Smartphones, Nachhaltigkeit und faire Produktion. Unser KI-Assistent läuft direkt auf Ihrem Gerät und benötigt keine Anmeldung.</p>
+        <p>Der KI-Modus ist in der Beta und kann je nach Gerät oder Browser ausfallen. Die lokale Wissenssuche ist auch ohne Modelldownload verfügbar.</p>
         <div class="ki-size" id="ki-size" hidden></div>
         <div class="ki-actions">
           <button type="button" id="ki-enable" class="ki-primary" hidden>KI-Assistent aktivieren</button>
